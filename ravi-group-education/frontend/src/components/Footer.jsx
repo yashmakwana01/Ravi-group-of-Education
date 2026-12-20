@@ -28,19 +28,19 @@ export default function Footer() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div>
             <div className="mb-4 flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-crimson font-heading font-extrabold text-white">R</span>
+              <img src="/images/ravi-group-logo.webp" alt="" className="h-12 w-12 object-contain" />
               <span className="font-heading text-lg font-bold text-white">Ravi Group of Education</span>
             </div>
             <p className="text-xs leading-relaxed text-slate-400 sm:text-sm">A modern education portal offering transparent admission guidance across Regular, Online, and Distance Education pathways.</p>
           </div>
           <div>
             <h2 className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white">Quick Links</h2>
-            <ul className="space-y-2.5 text-sm">{quickLinks.map(([to, label]) => <li key={to}><Link className="transition hover:text-white" to={to}>{label}</Link></li>)}</ul>
+            <ul className="space-y-2.5 text-sm">{quickLinks.map(([to, label]) => <li key={to}><Link className="transition hover:text-white" to={to} onClick={() => window.scrollTo(0, 0)}>{label}</Link></li>)}</ul>
           </div>
           <div>
             <h2 className="mb-4 font-heading text-sm font-bold uppercase tracking-wider text-white">Admission Modes</h2>
             <ul className="space-y-2.5 text-sm">
-              {admissionLinks.map(([to, label]) => <li key={to}><Link className="transition hover:text-white" to={to}>{label}</Link></li>)}
+              {admissionLinks.map(([to, label]) => <li key={to}><Link className="transition hover:text-white" to={to} onClick={() => window.scrollTo(0, 0)}>{label}</Link></li>)}
               <li><button type="button" onClick={openEnquiry} className="font-semibold text-crimson hover:underline">Apply Now</button></li>
             </ul>
           </div>

@@ -75,6 +75,19 @@ export default function PopupForm({ open, initialValues, onClose, setNotice }) {
       message: String(form.get('message') || '').trim(),
       consent: form.get('consent') === 'on',
     };
+    const whatsappText = [
+      'Admission Inquiry - Ravi Group of Education',
+      `Name: ${payload.name}`,
+      `Mobile: ${payload.mobile}`,
+      `Email: ${payload.email}`,
+      `City: ${payload.city}`,
+      `Education Mode: ${payload.mode}`,
+      `Interested University / College: ${payload.institution}`,
+      `Interested Course: ${payload.course}`,
+      `Message: ${payload.message || 'Not provided'}`,
+    ].join('\n');
+    const whatsappUrl = `https://wa.me/919978700778?text=${encodeURIComponent(whatsappText)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     try {
       const result = await submitEnquiry(payload);
       setStatus({ loading: false, error: '', leadId: result.leadId });

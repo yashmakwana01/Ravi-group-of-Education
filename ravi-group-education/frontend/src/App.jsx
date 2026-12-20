@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
+import { MessageCircle } from 'lucide-react';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -44,6 +45,7 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     document.title = pageTitles[pathname] || 'Page Not Found | Ravi Group of Education';
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return (
@@ -67,6 +69,15 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <a
+        href="https://wa.me/919978700778?text=Hello%20Ravi%20Group%20of%20Education%2C%20I%20want%20admission%20information."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Ravi Group of Education on WhatsApp"
+        className="fixed bottom-5 right-5 z-[90] flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg transition hover:bg-emerald-600"
+      >
+        <MessageCircle className="h-7 w-7" />
+      </a>
     </div>
   );
 }
