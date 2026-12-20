@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravi Group of Education | Regular, Online & Distance Admissions</title>
+  <meta name="description" content="Ravi Group of Education - A premier education group offering Regular, Online, and Distance Education admissions with dedicated student support." />
+  
+  <!-- Google Fonts: Poppins & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0B2545',
+              dark: '#07182E',
+              soft: '#1E3A5F',
+              light: '#2A4D7C'
+            },
+            crimson: {
+              DEFAULT: '#D62828',
+              dark: '#B51F1F',
+              light: '#EF4444'
+            },
+            slatebg: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Poppins', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(11, 37, 69, 0.08)',
+            cardHover: '0 12px 30px -6px rgba(11, 37, 69, 0.14)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    [data-route-page].hidden {
+      display: none !important;
+    }
+    #inquiry-modal.inquiry-page-mode {
+      position: static;
+      inset: auto;
+      z-index: auto;
+      display: block !important;
+      background: #FFFFFF;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      padding: 3rem 1rem;
+      overflow: visible;
+    }
+    #inquiry-modal.inquiry-page-mode > div {
+      margin: 0 auto;
+      box-shadow: none;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Poppins', sans-serif;
+    }
+    /* Dropdown hover & focus */
+    .nav-dropdown:hover .nav-dropdown-menu,
+    .nav-dropdown:focus-within .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-dropdown-menu {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+    }
+    /* Slide fade */
+    .hero-slide {
+      transition: opacity 0.6s ease-in-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC WEBSITE VIEW                                                    -->
+  <!-- ===================================================================== -->
+  <div id="public-view" class="min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-navy-dark text-white text-xs py-2 hidden sm:block">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-1.5 text-slate-200"><i data-lucide="phone" class="w-3.5 h-3.5 text-crimson"></i> <span id="topbar-phone">+91 98765 43210</span></span>
+          <span class="flex items-center gap-1.5 text-slate-200"><i data-lucide="mail" class="w-3.5 h-3.5 text-crimson"></i> <span id="topbar-email">admissions@ravigroupeducation.edu.in</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-amber-300 font-medium flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Admissions Open 2026–27</span>
+          <button onclick="openAdminView()" class="text-slate-200 hover:text-white underline underline-offset-2 flex items-center gap-1 transition">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin Portal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Main Navigation (Sticky Header with Responsive Dropdowns) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+          <!-- Brand Logo -->
+          <a href="/" data-route-link class="flex items-center gap-3 group">
+            <div class="w-11 h-11 rounded-xl bg-navy flex items-center justify-center shadow-md group-hover:bg-navy-soft transition">
+              <!-- Inline SVG Shield + Graduation Cap Mark -->
+              <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#0B2545" stroke="#FFFFFF"/>
+                <path d="M12 7L6.5 9.5L12 12L17.5 9.5L12 7Z" fill="#D62828" stroke="#FFFFFF"/>
+                <path d="M8.5 11.2V13.8C8.5 14.8 10 15.6 12 15.6C14 15.6 15.5 14.8 15.5 13.8V11.2" stroke="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-heading font-extrabold text-lg sm:text-xl text-navy leading-tight tracking-tight">Ravi Group</div>
+              <div class="text-[11px] font-semibold tracking-wider uppercase text-crimson">of Education</div>
+            </div>
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <nav class="hidden lg:flex items-center gap-4 text-sm font-medium text-slate-700">
+            <a href="/" data-route-link class="hover:text-crimson transition">Home</a>
+            <a href="/about" data-route-link class="hover:text-crimson transition">About Us</a>
+            
+            <!-- Admission Dropdown -->
+            <div class="relative nav-dropdown py-2">
+              <button class="flex items-center gap-1 hover:text-crimson transition">
+                Admission <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>
+              <div class="nav-dropdown-menu absolute left-0 top-full w-72 bg-white rounded-xl shadow-xl border border-slate-100 p-2 mt-1">
+                <a href="/regular-admission" data-route-link class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition group">
+                  <div class="p-2 rounded-lg bg-navy/5 text-navy group-hover:bg-navy group-hover:text-white transition"><i data-lucide="building-2" class="w-4 h-4"></i></div>
+                  <div>
+                    <div class="font-semibold text-navy text-sm">Regular Admission</div>
+                    <div class="text-xs text-slate-500">Ravi Group of Colleges</div>
+                  </div>
+                </a>
+                <a href="/online-admission" data-route-link class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition group">
+                  <div class="p-2 rounded-lg bg-crimson/10 text-crimson group-hover:bg-crimson group-hover:text-white transition"><i data-lucide="laptop" class="w-4 h-4"></i></div>
+                  <div>
+                    <div class="font-semibold text-navy text-sm">Online Admission</div>
+                    <div class="text-xs text-slate-500">Online Partner Universities</div>
+                  </div>
+                </a>
+                <a href="/distance-education" data-route-link class="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition group">
+                  <div class="p-2 rounded-lg bg-navy-soft/10 text-navy-soft group-hover:bg-navy-soft group-hover:text-white transition"><i data-lucide="book-open" class="w-4 h-4"></i></div>
+                  <div>
+                    <div class="font-semibold text-navy text-sm">Distance Education</div>
+                    <div class="text-xs text-slate-500">Distance Education Partners</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <a href="/courses" data-route-link class="hover:text-crimson transition">Courses</a>
+            <a href="/approvals" data-route-link class="hover:text-crimson transition">Approvals</a>
+            <a href="/contact" data-route-link class="hover:text-crimson transition">Contact</a>
+            <div class="relative nav-dropdown py-2">
+              <button class="flex items-center gap-1 hover:text-crimson transition">
+                More <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </button>
+              <div class="nav-dropdown-menu absolute right-0 top-full w-64 bg-white rounded-xl shadow-xl border border-slate-100 p-2 mt-1">
+                <a href="/placement" data-route-link class="block p-3 rounded-lg hover:bg-slate-50 transition">Placement &amp; Career Support</a>
+                <a href="/testimonials" data-route-link class="block p-3 rounded-lg hover:bg-slate-50 transition">Student Testimonials</a>
+                <a href="/faq" data-route-link class="block p-3 rounded-lg hover:bg-slate-50 transition">FAQs</a>
+                <a href="/admission-inquiry" data-route-link class="block p-3 rounded-lg hover:bg-slate-50 transition">Admission Inquiry</a>
+              </div>
+            </div>
+          </nav>
+
+          <!-- Right Actions -->
+          <div class="hidden lg:flex items-center gap-3">
+            <button onclick="openAdminView()" class="px-3.5 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-navy hover:bg-slate-50 flex items-center gap-1.5 transition">
+              <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Admin Portal
+            </button>
+            <button onclick="openInquiryModal()" class="px-5 py-2.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white text-sm font-semibold shadow-md shadow-crimson/20 transition flex items-center gap-1.5">
+              Apply Now <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <div class="flex lg:hidden items-center gap-2">
+            <button onclick="openInquiryModal()" class="px-3 py-1.5 rounded-lg bg-crimson text-white text-xs font-semibold">Apply</button>
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-navy hover:bg-slate-100">
+              <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
+        <a href="/" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Home</a>
+        <a href="/about" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">About Us</a>
+        <div class="px-3 py-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Admission Modes</div>
+          <div class="pl-3 space-y-2 border-l-2 border-crimson">
+            <a href="/regular-admission" data-route-link onclick="toggleMobileMenu()" class="block text-sm font-medium text-slate-700 hover:text-crimson">Regular Admission (Ravi Group of Colleges)</a>
+            <a href="/online-admission" data-route-link onclick="toggleMobileMenu()" class="block text-sm font-medium text-slate-700 hover:text-crimson">Online Admission (Partner Universities)</a>
+            <a href="/distance-education" data-route-link onclick="toggleMobileMenu()" class="block text-sm font-medium text-slate-700 hover:text-crimson">Distance Education Partners</a>
+          </div>
+        </div>
+        <a href="/courses" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Courses &amp; Programmes</a>
+        <a href="/approvals" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Approvals &amp; Recognitions</a>
+        <a href="/placement" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Placement &amp; Career Support</a>
+        <a href="/testimonials" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Student Testimonials</a>
+        <a href="/faq" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">FAQs</a>
+        <a href="/contact" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Contact Us</a>
+        <a href="/admission-inquiry" data-route-link onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Admission Inquiry</a>
+        <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <button onclick="toggleMobileMenu(); openAdminView();" class="w-full py-2.5 rounded-lg border border-navy text-navy text-sm font-semibold flex items-center justify-center gap-2">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Open Admin Portal
+          </button>
+          <button onclick="toggleMobileMenu(); openInquiryModal();" class="w-full py-2.5 rounded-lg bg-crimson text-white text-sm font-semibold">
+            Apply Now — Admission Inquiry
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Hero Banner / Slider -->
+    <section id="home" data-route-page="home" class="relative bg-navy overflow-hidden">
+      <div id="hero-slider" class="relative h-[520px] sm:h-[580px] w-full">
+        <!-- Slides rendered dynamically from CMS data -->
+      </div>
+      <!-- Slider Controls -->
+      <button onclick="prevSlide()" aria-label="Previous Slide" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-sm flex items-center justify-center transition z-20">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </button>
+      <button onclick="nextSlide()" aria-label="Next Slide" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-sm flex items-center justify-center transition z-20">
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+      <div id="hero-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20"></div>
+    </section>
+
+    <!-- 3. Admission Inquiry CTA Strip -->
+    <section data-route-page="home" class="bg-crimson text-white py-5 shadow-md relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 text-center md:text-left">
+          <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center shrink-0 hidden sm:flex">
+            <i data-lucide="megaphone" class="w-5 h-5 text-white"></i>
+          </div>
+          <div>
+            <h2 class="font-heading font-bold text-lg sm:text-xl">Admissions Open for Academic Session 2026–27</h2>
+            <p class="text-white/90 text-xs sm:text-sm">Get instant guidance for Regular, Online &amp; Distance Education programmes with automated WhatsApp confirmation.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="openInquiryModal()" class="px-6 py-2.5 rounded-lg bg-white text-navy hover:bg-slate-100 font-bold text-sm shadow transition flex items-center gap-2">
+            Start Admission Inquiry <i data-lucide="send" class="w-4 h-4 text-crimson"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Ravi Group of Education -->
+    <section id="about" data-route-page="about" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/5 text-navy text-xs font-semibold uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-crimson"></span> About Us
+            </div>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy leading-tight">
+              Empowering Learners Through Trusted, Multi-Modal Education
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+              <strong>Ravi Group of Education</strong> is a dedicated academic ecosystem committed to making quality higher education accessible, transparent, and career-oriented. Through our on-campus institutions under the <em>Ravi Group of Colleges</em> as well as independently curated <em>Online</em> and <em>Distance Education</em> partner universities, we guide students at every stage of their academic journey.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-5 rounded-xl bg-slatebg border border-slate-200">
+                <div class="w-9 h-9 rounded-lg bg-navy text-white flex items-center justify-center mb-3"><i data-lucide="target" class="w-5 h-5"></i></div>
+                <h3 class="font-heading font-bold text-navy mb-1">Our Mission</h3>
+                <p class="text-xs sm:text-sm text-slate-600">To deliver student-centric guidance, transparent admission processes, and industry-relevant academic pathways.</p>
+              </div>
+              <div class="p-5 rounded-xl bg-slatebg border border-slate-200">
+                <div class="w-9 h-9 rounded-lg bg-crimson text-white flex items-center justify-center mb-3"><i data-lucide="eye" class="w-5 h-5"></i></div>
+                <h3 class="font-heading font-bold text-navy mb-1">Our Vision</h3>
+                <p class="text-xs sm:text-sm text-slate-600">To be a benchmark education group bridging regular campus learning with flexible online and distance education.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-2 gap-4 sm:gap-6">
+              <div class="p-6 rounded-2xl bg-navy text-white shadow-card flex flex-col justify-between">
+                <i data-lucide="users" class="w-7 h-7 text-crimson mb-4"></i>
+                <div>
+                  <div class="font-heading font-extrabold text-3xl sm:text-4xl">12,500+</div>
+                  <div class="text-xs sm:text-sm text-slate-300 mt-1">Students Counselled</div>
+                </div>
+              </div>
+              <div class="p-6 rounded-2xl bg-slatebg border border-slate-200 shadow-card flex flex-col justify-between">
+                <i data-lucide="graduation-cap" class="w-7 h-7 text-navy mb-4"></i>
+                <div>
+                  <div class="font-heading font-extrabold text-3xl sm:text-4xl text-navy">50+</div>
+                  <div class="text-xs sm:text-sm text-slate-600 mt-1">UG, PG &amp; Diploma Programs</div>
+                </div>
+              </div>
+              <div class="p-6 rounded-2xl bg-slatebg border border-slate-200 shadow-card flex flex-col justify-between">
+                <i data-lucide="layers" class="w-7 h-7 text-crimson mb-4"></i>
+                <div>
+                  <div class="font-heading font-extrabold text-3xl sm:text-4xl text-navy">3 Modes</div>
+                  <div class="text-xs sm:text-sm text-slate-600 mt-1">Regular, Online &amp; Distance</div>
+                </div>
+              </div>
+              <div class="p-6 rounded-2xl bg-navy-soft text-white shadow-card flex flex-col justify-between">
+                <i data-lucide="award" class="w-7 h-7 text-amber-300 mb-4"></i>
+                <div>
+                  <div class="font-heading font-extrabold text-3xl sm:text-4xl">100%</div>
+                  <div class="text-xs sm:text-sm text-slate-200 mt-1">Verified Admission Guidance</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Education Modes -->
+    <section data-route-page="home" class="py-16 bg-slatebg border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-navy text-xs font-semibold uppercase tracking-wider mb-3">
+            Flexible Pathways
+          </div>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Choose Your Education Mode</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">Every admission mode is managed independently with verified institutional profiles and transparent eligibility criteria.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Mode 1: Regular -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card hover:shadow-cardHover transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-5">
+              <i data-lucide="building-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-navy mb-2">Regular Admission</h3>
+            <p class="text-xs font-semibold text-crimson uppercase tracking-wider mb-3">Ravi Group of Colleges</p>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">On-campus, full-time degree and diploma programmes featuring modern laboratories, faculty mentorship, and campus life.</p>
+            <a href="/regular-admission" data-route-link class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-crimson transition">
+              Explore Regular Colleges <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Mode 2: Online -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card hover:shadow-cardHover transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-crimson text-white flex items-center justify-center mb-5">
+              <i data-lucide="laptop" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-navy mb-2">Online Admission</h3>
+            <p class="text-xs font-semibold text-crimson uppercase tracking-wider mb-3">Online Partner Universities</p>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">Flexible, digital-first degree programmes ideal for working professionals and students seeking LMS-based interactive learning.</p>
+            <a href="/online-admission" data-route-link class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-crimson transition">
+              Explore Online Universities <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Mode 3: Distance -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-7 shadow-card hover:shadow-cardHover transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-soft text-white flex items-center justify-center mb-5">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-navy mb-2">Distance Education</h3>
+            <p class="text-xs font-semibold text-crimson uppercase tracking-wider mb-3">Distance Education Partners</p>
+            <p class="text-sm text-slate-600 leading-relaxed flex-1">Open and Distance Learning (ODL) programmes offering self-paced study materials and recognized semester examinations.</p>
+            <a href="/distance-education" data-route-link class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-crimson transition">
+              Explore Distance Partners <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Ravi Group of Colleges (Regular Admission Section) -->
+    <section id="regular-colleges" data-route-page="regular-admission" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/5 text-navy text-xs font-semibold uppercase tracking-wider mb-2">
+              Regular Admission
+            </div>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Ravi Group of Colleges</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Administrator-managed college profiles. Verified institutional names, logos, fees, and course details can be updated anytime via the Admin Portal.
+            </p>
+          </div>
+          <button onclick="openInquiryModal('Regular')" class="px-5 py-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-white font-semibold text-sm transition shrink-0">
+            Inquire for Regular Mode
+          </button>
+        </div>
+
+        <div id="regular-colleges-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated from CMS state -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Online Partner Universities (Completely Separate Section) -->
+    <section id="online-universities" data-route-page="online-admission" class="py-16 sm:py-20 bg-slatebg border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-semibold uppercase tracking-wider mb-2">
+              Online Admission
+            </div>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Online Partner Universities</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Independently managed online degree partner profiles. Only programmes with applicable current regulatory entitlements are displayed.
+            </p>
+          </div>
+          <button onclick="openInquiryModal('Online')" class="px-5 py-2.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-semibold text-sm transition shrink-0">
+            Apply for Online Mode
+          </button>
+        </div>
+
+        <div id="online-universities-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated from CMS state -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Distance Education Partners (Completely Separate Section) -->
+    <section id="distance-universities" data-route-page="distance-education" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-soft/10 text-navy-soft text-xs font-semibold uppercase tracking-wider mb-2">
+              Distance Education (ODL)
+            </div>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Distance Education Partners</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Independently managed Open &amp; Distance Learning (ODL) partner universities with clear eligibility, fee structure, and admission steps.
+            </p>
+          </div>
+          <button onclick="openInquiryModal('Distance')" class="px-5 py-2.5 rounded-lg bg-navy hover:bg-navy-soft text-white font-semibold text-sm transition shrink-0">
+            Apply for Distance Mode
+          </button>
+        </div>
+
+        <div id="distance-universities-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated from CMS state -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Popular Courses (Filterable Tabs) -->
+    <section id="courses" data-route-page="courses" class="py-16 sm:py-20 bg-slatebg border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-navy text-xs font-semibold uppercase tracking-wider mb-2">
+              Programmes
+            </div>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Popular Courses</h2>
+          </div>
+          <div class="flex flex-wrap gap-2" id="course-filter-tabs">
+            <button onclick="filterCourses('All')" data-tab="All" class="course-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white transition">All</button>
+            <button onclick="filterCourses('Regular')" data-tab="Regular" class="course-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Regular</button>
+            <button onclick="filterCourses('Online')" data-tab="Online" class="course-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Online</button>
+            <button onclick="filterCourses('Distance')" data-tab="Distance" class="course-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Distance</button>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Why Choose Ravi Group -->
+    <section data-route-page="home" class="py-16 sm:py-20 bg-navy text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-3">
+            Our Advantage
+          </div>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl">Why Choose Ravi Group of Education?</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <div class="w-11 h-11 rounded-xl bg-crimson flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-5 h-5 text-white"></i></div>
+            <h3 class="font-heading font-bold text-lg mb-2">Verified Admissions</h3>
+            <p class="text-sm text-slate-300">Transparent guidance strictly aligned with verified university approvals and entitlements.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <div class="w-11 h-11 rounded-xl bg-crimson flex items-center justify-center mb-4"><i data-lucide="message-square-check" class="w-5 h-5 text-white"></i></div>
+            <h3 class="font-heading font-bold text-lg mb-2">Instant Inquiry Updates</h3>
+            <p class="text-sm text-slate-300">Automated lead ID tracking and WhatsApp Cloud API confirmation upon inquiry submission.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <div class="w-11 h-11 rounded-xl bg-crimson flex items-center justify-center mb-4"><i data-lucide="compass" class="w-5 h-5 text-white"></i></div>
+            <h3 class="font-heading font-bold text-lg mb-2">Dedicated Counsellors</h3>
+            <p class="text-sm text-slate-300">One-on-one academic counselling to match your career goals with the right mode and course.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <div class="w-11 h-11 rounded-xl bg-crimson flex items-center justify-center mb-4"><i data-lucide="wallet" class="w-5 h-5 text-white"></i></div>
+            <h3 class="font-heading font-bold text-lg mb-2">Transparent Fee Structure</h3>
+            <p class="text-sm text-slate-300">Clear breakdown of semester/annual fees and eligibility before you finalize your admission.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <div class="w-11 h-11 rounded-xl bg-crimson flex items-center justify-center mb-4"><i data-lucide="globe" class="w-5 h-5 text-white"></i></div>
+            <h3 class="font-heading font-bold text-lg mb-2">Flexible Learning Options</h3>
+            <p class="text-sm text-slate-300">Seamlessly compare Regular campus, Online LMS, and Distance (ODL) education pathways.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition">
+            <div class="w-11 h-11 rounded-xl bg-crimson flex items-center justify-center mb-4"><i data-lucide="briefcase" class="w-5 h-5 text-white"></i></div>
+            <h3 class="font-heading font-bold text-lg mb-2">Career &amp; Placement Support</h3>
+            <p class="text-sm text-slate-300">Resume workshops, interview preparation, and industry readiness sessions for students.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Approvals & Recognitions -->
+    <section id="approvals" data-route-page="approvals" class="py-16 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/5 text-navy text-xs font-semibold uppercase tracking-wider mb-3">
+            Credibility &amp; Compliance
+          </div>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Approvals &amp; Recognitions</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-2">
+            We clearly distinguish <strong>Ravi Group of Education's</strong> own institutional credentials from our <strong>Partner Universities'</strong> regulatory approvals and Online/ODL entitlements.
+          </p>
+        </div>
+
+        <div id="approvals-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Placement & Career Support -->
+    <section data-route-page="placement" class="py-16 sm:py-20 bg-slatebg border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-card p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-semibold uppercase tracking-wider">
+              Career Readiness
+            </div>
+            <h2 class="font-heading font-bold text-3xl text-navy">Placement &amp; Career Support Cell</h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Our dedicated career cell supports students across programmes with structured employability training, mock interviews, soft-skill workshops, and recruiter networking assistance. We focus on holistic career preparation without making unrealistic guarantees.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-2">
+              <div class="flex items-center gap-2.5 text-sm font-medium text-navy"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson shrink-0"></i> Resume &amp; LinkedIn Building</div>
+              <div class="flex items-center gap-2.5 text-sm font-medium text-navy"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson shrink-0"></i> Mock Interview Sessions</div>
+              <div class="flex items-center gap-2.5 text-sm font-medium text-navy"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson shrink-0"></i> Industry Guest Lectures</div>
+              <div class="flex items-center gap-2.5 text-sm font-medium text-navy"><i data-lucide="check-circle-2" class="w-4 h-4 text-crimson shrink-0"></i> Career Counselling Support</div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-navy text-white text-center">
+              <div class="font-heading font-extrabold text-2xl sm:text-3xl">120+</div>
+              <div class="text-xs text-slate-300 mt-1">Recruiter Connects</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slatebg border border-slate-200 text-center">
+              <div class="font-heading font-extrabold text-2xl sm:text-3xl text-navy">40+</div>
+              <div class="text-xs text-slate-600 mt-1">Skill Workshops / Yr</div>
+            </div>
+            <div class="p-5 rounded-2xl bg-slatebg border border-slate-200 text-center col-span-2">
+              <div class="font-heading font-bold text-lg text-navy">Need Career Guidance?</div>
+              <button onclick="openInquiryModal()" class="mt-3 px-5 py-2 rounded-lg bg-crimson hover:bg-crimson-dark text-white text-xs font-bold transition">
+                Book Free Counselling Call
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. Student Testimonials -->
+    <section data-route-page="testimonials" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/5 text-navy text-xs font-semibold uppercase tracking-wider mb-3">
+            Student Voices
+          </div>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Student Testimonials</h2>
+        </div>
+
+        <div id="testimonials-grid" class="grid md:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. FAQs (Interactive Accordion) -->
+    <section data-route-page="faq" class="py-16 sm:py-20 bg-slatebg border-t border-slate-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-navy text-xs font-semibold uppercase tracking-wider mb-3">
+            Help &amp; Guidance
+          </div>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl text-navy">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-list">
+          <!-- FAQ items populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 15. Contact Information & Embedded Inquiry CTA -->
+    <section id="contact" data-route-page="contact" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/5 text-navy text-xs font-semibold uppercase tracking-wider mb-2">
+                Get In Touch
+              </div>
+              <h2 class="font-heading font-bold text-3xl text-navy">Contact Ravi Group of Education</h2>
+              <p class="text-slate-600 text-sm mt-2">Have questions about Regular, Online, or Distance admissions? Reach out to our admissions desk today.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-slatebg border border-slate-200">
+                <div class="p-2.5 rounded-lg bg-navy text-white"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-semibold text-navy text-sm">Campus &amp; Corporate Office</div>
+                  <div class="text-xs sm:text-sm text-slate-600 mt-0.5" id="contact-address">Academic Complex, Education Hub Road, Ahmedabad, Gujarat – 380054</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-slatebg border border-slate-200">
+                <div class="p-2.5 rounded-lg bg-crimson text-white"><i data-lucide="phone-call" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-semibold text-navy text-sm">Admission Helpline</div>
+                  <div class="text-xs sm:text-sm text-slate-600 mt-0.5" id="contact-phone">+91 98765 43210</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-slatebg border border-slate-200">
+                <div class="p-2.5 rounded-lg bg-navy-soft text-white"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-semibold text-navy text-sm">Official Email</div>
+                  <div class="text-xs sm:text-sm text-slate-600 mt-0.5" id="contact-email">admissions@ravigroupeducation.edu.in</div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-slatebg border border-slate-200">
+                <div class="p-2.5 rounded-lg bg-slate-700 text-white"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                <div>
+                  <div class="font-semibold text-navy text-sm">Office Hours</div>
+                  <div class="text-xs sm:text-sm text-slate-600 mt-0.5" id="contact-hours">Monday – Saturday: 9:30 AM – 6:30 PM IST</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-slatebg rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-card">
+              <h3 class="font-heading font-bold text-xl text-navy mb-1">Quick Admission Inquiry</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mb-6">Submit your details to generate a Lead ID and trigger an automated WhatsApp Business Cloud API notification.</p>
+              <button onclick="openInquiryModal()" class="w-full py-4 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-base shadow-lg shadow-crimson/20 transition flex items-center justify-center gap-2">
+                <i data-lucide="file-text" class="w-5 h-5"></i> Open Centralized Admission Inquiry Form
+              </button>
+              <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500">
+                <span class="flex items-center gap-1"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i> Duplicate Lead Protection</span>
+                <span class="flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i> Official WhatsApp API Log</span>
+                <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-600"></i> Consent-Based Communication</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. Footer -->
+    <footer class="bg-navy-dark text-slate-300 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-crimson flex items-center justify-center text-white font-heading font-extrabold">R</div>
+            <div class="font-heading font-bold text-lg text-white">Ravi Group of Education</div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            A modern education portal offering transparent admission guidance across Regular, Online, and Distance Education pathways.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/" data-route-link class="hover:text-white transition">Home</a></li>
+            <li><a href="/about" data-route-link class="hover:text-white transition">About Us</a></li>
+            <li><a href="/approvals" data-route-link class="hover:text-white transition">Approvals &amp; Recognitions</a></li>
+            <li><a href="/courses" data-route-link class="hover:text-white transition">Courses &amp; Programmes</a></li>
+            <li><a href="/placement" data-route-link class="hover:text-white transition">Placement &amp; Career Support</a></li>
+            <li><a href="/testimonials" data-route-link class="hover:text-white transition">Student Testimonials</a></li>
+            <li><a href="/faq" data-route-link class="hover:text-white transition">FAQs</a></li>
+            <li><a href="/contact" data-route-link class="hover:text-white transition">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Admission Modes</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/regular-admission" data-route-link class="hover:text-white transition">Regular Admission (Ravi Group of Colleges)</a></li>
+            <li><a href="/online-admission" data-route-link class="hover:text-white transition">Online Partner Universities</a></li>
+            <li><a href="/distance-education" data-route-link class="hover:text-white transition">Distance Education Partners</a></li>
+            <li><a href="/admission-inquiry" data-route-link class="text-crimson font-semibold hover:underline">Apply Now</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Portal &amp; Legal</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="openAdminView()" class="hover:text-white transition flex items-center gap-1.5"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-crimson"></i> Admin Dashboard / CMS</button></li>
+            <li><button onclick="openLegalModal('privacy')" class="hover:text-white transition">Privacy Policy</button></li>
+            <li><button onclick="openLegalModal('terms')" class="hover:text-white transition">Terms &amp; Conditions</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 py-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-400">
+          <div>&copy; 2026 Ravi Group of Education. All rights reserved.</div>
+          <div>Dynamic CMS Prototype &bull; Simulated WhatsApp Business Cloud API</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ADMIN DASHBOARD / CMS VIEW                                             -->
+  <!-- ===================================================================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-slate-100 flex flex-col lg:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-64 bg-navy text-white shrink-0 flex flex-col">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <div class="font-heading font-bold text-base">Admin CMS</div>
+          <div class="text-[11px] text-slate-300">Ravi Group of Education</div>
+        </div>
+        <button onclick="closeAdminView()" class="lg:hidden px-3 py-1 rounded bg-white/10 text-xs">Exit</button>
+      </div>
+
+      <nav class="p-3 space-y-1 flex-1 overflow-y-auto text-sm" id="admin-nav">
+        <button onclick="switchAdminTab('dashboard')" data-admintab="dashboard" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-crimson text-white font-medium text-left">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Dashboard
+        </button>
+        <button onclick="switchAdminTab('leads')" data-admintab="leads" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="users" class="w-4 h-4"></i> Admission Inquiries
+        </button>
+        <button onclick="switchAdminTab('regular')" data-admintab="regular" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="building-2" class="w-4 h-4"></i> Regular Colleges
+        </button>
+        <button onclick="switchAdminTab('online')" data-admintab="online" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="laptop" class="w-4 h-4"></i> Online Universities
+        </button>
+        <button onclick="switchAdminTab('distance')" data-admintab="distance" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="book-open" class="w-4 h-4"></i> Distance Universities
+        </button>
+        <button onclick="switchAdminTab('courses')" data-admintab="courses" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i> Courses &amp; Programmes
+        </button>
+        <button onclick="switchAdminTab('approvals')" data-admintab="approvals" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="award" class="w-4 h-4"></i> Approvals &amp; Docs
+        </button>
+        <button onclick="switchAdminTab('banners')" data-admintab="banners" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="image" class="w-4 h-4"></i> Banner Management
+        </button>
+        <button onclick="switchAdminTab('testimonials')" data-admintab="testimonials" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="message-square" class="w-4 h-4"></i> Testimonials
+        </button>
+        <button onclick="switchAdminTab('whatsapp')" data-admintab="whatsapp" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp API &amp; Logs
+        </button>
+        <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left">
+          <i data-lucide="settings" class="w-4 h-4"></i> SEO &amp; Contact Settings
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-white/10">
+        <button onclick="closeAdminView()" class="w-full py-2.5 rounded-lg bg-white text-navy hover:bg-slate-100 text-xs font-bold flex items-center justify-center gap-2 transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Public Website
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 id="admin-page-title" class="font-heading font-bold text-xl text-navy">Dashboard Overview</h1>
+          <p class="text-xs text-slate-500">All changes persist in localStorage and reflect instantly on the public website.</p>
+        </div>
+        <button onclick="closeAdminView()" class="px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-navy-soft flex items-center gap-1.5 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i> View Live Site
+        </button>
+      </header>
+
+      <div id="admin-content" class="p-6 flex-1 overflow-y-auto">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                 -->
+  <!-- ===================================================================== -->
+
+  <!-- Centralized Admission Inquiry Modal -->
+  <div id="inquiry-modal" class="fixed inset-0 z-[90] hidden bg-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-heading font-bold text-lg">Admission Inquiry Form</h3>
+          <p class="text-xs text-slate-300">Ravi Group of Education &bull; Automated WhatsApp Cloud API Confirmation</p>
+        </div>
+        <button onclick="closeModal('inquiry-modal')" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div id="inquiry-form-container" class="p-6">
+        <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Student Name *</label>
+              <input type="text" id="inq-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-navy focus:border-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Mobile Number *</label>
+              <input type="tel" id="inq-mobile" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-navy focus:border-navy outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Email Address *</label>
+              <input type="email" id="inq-email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-navy focus:border-navy outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">City *</label>
+              <input type="text" id="inq-city" required placeholder="e.g., Ahmedabad" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-navy focus:border-navy outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Education Mode *</label>
+              <select id="inq-mode" required onchange="populateInquiryInstitutions()" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-navy outline-none">
+                <option value="Regular">Regular Admission (Ravi Group of Colleges)</option>
+                <option value="Online">Online Admission (Partner Universities)</option>
+                <option value="Distance">Distance Education (ODL Partners)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-navy mb-1">Interested University / College *</label>
+              <select id="inq-institution" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-navy outline-none"></select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Interested Course *</label>
+            <input type="text" id="inq-course" required placeholder="e.g., MBA, BCA, B.Tech, B.Com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-navy outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Inquiry Message</label>
+            <textarea id="inq-message" rows="2" placeholder="Optional query about fees, eligibility, or admission schedule..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-navy outline-none"></textarea>
+          </div>
+
+          <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+            <input type="checkbox" id="inq-consent" required class="mt-0.5 rounded text-crimson focus:ring-crimson" />
+            <span>I agree to receive admission updates and confirmation messages via phone, email, and official WhatsApp Business notifications from Ravi Group of Education.</span>
+          </label>
+
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="button" onclick="closeModal('inquiry-modal')" class="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+            <button type="submit" class="px-6 py-2.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white text-sm font-bold shadow transition flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Submit Inquiry
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Detail Modal (College / University / Course / Legal) -->
+  <div id="detail-modal" class="fixed inset-0 z-[90] hidden bg-navy-dark/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="detail-modal-title" class="font-heading font-bold text-lg">Details</h3>
+        <button onclick="closeModal('detail-modal')" class="p-1.5 rounded-lg hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="detail-modal-body" class="p-6 max-h-[75vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & STATE (localStorage persistence)                   -->
+  <!-- ===================================================================== -->
+  <script>
+    const STORAGE_KEY = 'rge_portal_state_v1';
+
+    const DEFAULT_STATE = {
+      settings: {
+        phone: '+91 98765 43210',
+        email: 'admissions@ravigroupeducation.edu.in',
+        address: 'Academic Complex, Education Hub Road, Ahmedabad, Gujarat – 380054',
+        hours: 'Monday – Saturday: 9:30 AM – 6:30 PM IST',
+        metaTitle: 'Ravi Group of Education | Regular, Online & Distance Admissions',
+        whatsappNumber: '+91 98765 43210',
+        whatsappTemplateAdmin: 'rge_admin_lead_alert_v1',
+        whatsappTemplateStudent: 'rge_student_confirmation_v1'
+      },
+      banners: [
+        {
+          id: 'b1',
+          badge: 'Admissions Open 2026–27',
+          title: 'Shape Your Future With Ravi Group of Education',
+          subtitle: 'Discover verified Regular campus programmes, Online degrees, and Distance Education pathways with transparent counselling.',
+          bg: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80'
+        },
+        {
+          id: 'b2',
+          badge: 'Flexible Digital Learning',
+          title: 'Advance Your Career With Online Partner Universities',
+          subtitle: 'Explore UGC-entitled online degree programmes built for working professionals and ambitious learners.',
+          bg: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80'
+        },
+        {
+          id: 'b3',
+          badge: 'Open & Distance Learning',
+          title: 'Accessible Higher Education Across India',
+          subtitle: 'Self-paced distance programmes with structured study materials and dedicated student support.',
+          bg: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80'
+        }
+      ],
+      regularColleges: [
+        {
+          id: 'rc1',
+          name: 'College Profile Slot 1 (Pending Verified Data)',
+          tagline: 'Ravi Group of Colleges — Regular On-Campus',
+          intro: 'Administrator-managed placeholder slot. Update with verified college name, logo, accreditation details, and campus photography from the Admin Portal.',
+          courses: ['B.Tech', 'BCA', 'BBA', 'B.Com'],
+          eligibility: '10+2 from a recognized board (minimum criteria as per regulatory norms)',
+          fees: 'To be updated by Administrator',
+          facilities: ['Modern Computer Labs', 'Central Library', 'Seminar Halls', 'Placement Cell'],
+          published: true
+        },
+        {
+          id: 'rc2',
+          name: 'College Profile Slot 2 (Pending Verified Data)',
+          tagline: 'Ravi Group of Colleges — Regular On-Campus',
+          intro: 'Administrator-managed placeholder slot for verified management and commerce institution details.',
+          courses: ['MBA', 'MCA', 'M.Com', 'PGDM'],
+          eligibility: 'Graduation from a recognized university with applicable entrance criteria',
+          fees: 'To be updated by Administrator',
+          facilities: ['Smart Classrooms', 'Digital Library', 'Auditorium', 'Sports Complex'],
+          published: true
+        },
+        {
+          id: 'rc3',
+          name: 'College Profile Slot 3 (Pending Verified Data)',
+          tagline: 'Ravi Group of Colleges — Regular On-Campus',
+          intro: 'Administrator-managed placeholder slot for verified science, pharmacy, or applied studies college details.',
+          courses: ['B.Sc', 'M.Sc', 'Diploma Programmes'],
+          eligibility: '10+2 / Graduation in relevant stream as per university guidelines',
+          fees: 'To be updated by Administrator',
+          facilities: ['Research Labs', 'Cafeteria', 'Hostel Assistance', 'Student Lounge'],
+          published: true
+        }
+      ],
+      onlineUniversities: [
+        {
+          id: 'ou1',
+          name: 'Online Partner University Slot 1',
+          approvals: 'UGC Entitled • NAAC Accredited',
+          intro: 'Independent online university partner slot managed in the CMS. Update with verified partner name, logo, and programme entitlements.',
+          programmes: ['Online MBA', 'Online BBA', 'Online BCA', 'Online MCA'],
+          eligibility: '10+2 for UG / Graduation for PG from recognized university',
+          fees: '₹ 22,000 – ₹ 45,000 per semester (Indicative)',
+          published: true
+        },
+        {
+          id: 'ou2',
+          name: 'Online Partner University Slot 2',
+          approvals: 'UGC-DEB Entitled • AIU Member',
+          intro: 'Flexible LMS-powered online degree programmes tailored for working professionals and career upskillers.',
+          programmes: ['Online B.Com', 'Online M.Com', 'Online BA', 'Online MA'],
+          eligibility: 'As per applicable regulatory guidelines',
+          fees: '₹ 16,000 – ₹ 32,000 per semester (Indicative)',
+          published: true
+        }
+      ],
+      distanceUniversities: [
+        {
+          id: 'du1',
+          name: 'Distance Education Partner Slot 1',
+          approvals: 'UGC-DEB Approved ODL',
+          intro: 'Independent Open & Distance Learning partner profile. Update with verified university data in the Admin Dashboard.',
+          programmes: ['ODL BA', 'ODL B.Com', 'ODL MA', 'ODL M.Com'],
+          eligibility: '10+2 for UG / Bachelor’s degree for PG',
+          fees: '₹ 12,000 – ₹ 25,000 per year (Indicative)',
+          process: '1. Submit Inquiry → 2. Document Verification → 3. University Enrollment → 4. Study Material Dispatch',
+          published: true
+        },
+        {
+          id: 'du2',
+          name: 'Distance Education Partner Slot 2',
+          approvals: 'State University • UGC-DEB Recognized',
+          intro: 'Accessible distance programmes offering semester examinations and printed/digital learning resources.',
+          programmes: ['ODL BBA', 'ODL MBA', 'ODL BCA', 'ODL PGDCA'],
+          eligibility: 'As per university norms',
+          fees: '₹ 18,000 – ₹ 38,000 per year (Indicative)',
+          process: '1. Counselling Call → 2. Online Application → 3. Fee Submission → 4. LMS/Study Kit Access',
+          published: true
+        }
+      ],
+      courses: [
+        { id: 'c1', name: 'Bachelor of Business Administration (BBA)', mode: 'Regular', duration: '3 Years', fee: 'Admin Editable', eligibility: '10+2 (Any Stream)' },
+        { id: 'c2', name: 'Bachelor of Computer Applications (BCA)', mode: 'Regular', duration: '3 Years', fee: 'Admin Editable', eligibility: '10+2 (Any Stream)' },
+        { id: 'c3', name: 'Online Master of Business Administration (MBA)', mode: 'Online', duration: '2 Years', fee: '₹ 40,000 / sem', eligibility: 'Graduation' },
+        { id: 'c4', name: 'Online Bachelor of Computer Applications (BCA)', mode: 'Online', duration: '3 Years', fee: '₹ 24,000 / sem', eligibility: '10+2' },
+        { id: 'c5', name: 'Distance Bachelor of Commerce (B.Com)', mode: 'Distance', duration: '3 Years', fee: '₹ 14,000 / yr', eligibility: '10+2' },
+        { id: 'c6', name: 'Distance Master of Arts (MA)', mode: 'Distance', duration: '2 Years', fee: '₹ 16,000 / yr', eligibility: 'Graduation' }
+      ],
+      approvals: [
+        { id: 'a1', category: 'Partner University Credential', title: 'UGC & UGC-DEB Entitlement', desc: 'Online and ODL programmes are listed strictly as per current University Grants Commission (Distance Education Bureau) entitlements.' },
+        { id: 'a2', category: 'Partner University Credential', title: 'NAAC Accreditation', desc: 'Applicable partner universities hold valid National Assessment and Accreditation Council grades.' },
+        { id: 'a3', category: 'Institutional Credential', title: 'AICTE (Where Applicable)', desc: 'Technical and management programmes adhere to applicable statutory norms.' },
+        { id: 'a4', category: 'Institutional Credential', title: 'State Government Recognition', desc: 'Ravi Group of Education operates in alignment with applicable regional and state education norms.' },
+        { id: 'a5', category: 'Institutional Credential', title: 'University Affiliations', desc: 'Verified affiliation documents are managed and published by the administrator.' },
+        { id: 'a6', category: 'Partner University Credential', title: 'Online / ODL Programme Entitlements', desc: 'Separate compliance tracking for Online vs Distance university partnerships.' }
+      ],
+      testimonials: [
+        { id: 't1', name: 'Aarav Patel', mode: 'Regular Admission', quote: 'The counselling team clearly explained eligibility and campus options. The entire inquiry and follow-up process was smooth and transparent.' },
+        { id: 't2', name: 'Sneha Sharma', mode: 'Online MBA', quote: 'As a working professional, finding an online programme with verified approvals was crucial. Ravi Group helped me compare partners effortlessly.' },
+        { id: 't3', name: 'Rohan Mehta', mode: 'Distance B.Com', quote: 'Received instant WhatsApp confirmation with my Lead ID after submitting the form. Highly responsive student support team!' }
+      ],
+      faqs: [
+        { q: 'Are Regular, Online, and Distance admissions managed separately?', a: 'Yes. Each education mode has its own dedicated section, independent partner university/college listings, eligibility criteria, and fee structure.' },
+        { q: 'How do I verify approvals for Online and Distance programmes?', a: 'Visit our Approvals & Recognitions section, which clearly separates Ravi Group’s own credentials from Partner University UGC/UGC-DEB/NAAC entitlements.' },
+        { q: 'What happens immediately after I submit the Admission Inquiry form?', a: 'Your inquiry is saved with a unique Lead ID (e.g., RGE-2026-XXXX), duplicate submissions are prevented, and our system logs an automated Official WhatsApp Business Cloud API notification for both the admin team and your confirmation.' },
+        { q: 'Can administrators update college names, fees, and courses without coding?', a: 'Yes. Click the "Admin Portal" button in the header to access the CMS Dashboard where you can Add, Edit, Publish, Unpublish, and Delete records with live updates on the public website.' }
+      ],
+      leads: [
+        {
+          id: 'RGE-2026-1001',
+          name: 'Priya Nair',
+          mobile: '9825012345',
+          email: 'priya.nair@example.com',
+          mode: 'Online',
+          institution: 'Online Partner University Slot 1',
+          course: 'Online MBA',
+          city: 'Ahmedabad',
+          message: 'Interested in weekend live lectures and fee installment options.',
+          date: '2026-12-18 14:20',
+          source: 'Website Inquiry Modal',
+          status: 'New',
+          counsellor: 'Unassigned',
+          notes: ''
+        },
+        {
+          id: 'RGE-2026-1002',
+          name: 'Karan Joshi',
+          mobile: '9898011223',
+          email: 'karan.joshi@example.com',
+          mode: 'Regular',
+          institution: 'College Profile Slot 1 (Pending Verified Data)',
+          course: 'BCA',
+          city: 'Surat',
+          message: 'Looking for campus visit schedule.',
+          date: '2026-12-17 11:05',
+          source: 'Website Inquiry Modal',
+          status: 'Contacted',
+          counsellor: 'Meera Desai',
+          notes: 'Called student; campus visit planned for Saturday.'
+        }
+      ],
+      whatsappLogs: [
+        {
+          id: 'WA-9001',
+          leadId: 'RGE-2026-1001',
+          recipient: 'Admin (+91 98765 43210)',
+          template: 'rge_admin_lead_alert_v1',
+          status: 'Delivered',
+          timestamp: '2026-12-18 14:20:03'
+        },
+        {
+          id: 'WA-9002',
+          leadId: 'RGE-2026-1001',
+          recipient: 'Student (9825012345)',
+          template: 'rge_student_confirmation_v1',
+          status: 'Delivered',
+          timestamp: '2026-12-18 14:20:05'
+        },
+        {
+          id: 'WA-9003',
+          leadId: 'RGE-2026-1002',
+          recipient: 'Student (9898011223)',
+          template: 'rge_student_confirmation_v1',
+          status: 'Failed',
+          timestamp: '2026-12-17 11:05:10'
+        }
+      ]
+    };
+
+    let appState = loadState();
+    let currentSlide = 0;
+    let slideInterval = null;
+    let activeCourseFilter = 'All';
+    let currentAdminTab = 'dashboard';
+
+    const ROUTES = {
+      '/': {
+        page: 'home',
+        title: 'Ravi Group of Education | Regular, Online & Distance Admissions',
+        description: 'Explore trusted Regular, Online, and Distance Education admissions with dedicated guidance from Ravi Group of Education.'
+      },
+      '/about': {
+        page: 'about',
+        title: 'About Us | Ravi Group of Education',
+        description: 'Learn about Ravi Group of Education, our mission, vision, and student-centred academic guidance.'
+      },
+      '/regular-admission': {
+        page: 'regular-admission',
+        title: 'Regular Admission | Ravi Group of Education',
+        description: 'Explore regular campus admissions at Ravi Group of Colleges, including courses, facilities, and student support.'
+      },
+      '/online-admission': {
+        page: 'online-admission',
+        title: 'Online Admission | Ravi Group of Education',
+        description: 'Explore online degree programmes from partner universities with transparent guidance and admission support.'
+      },
+      '/distance-education': {
+        page: 'distance-education',
+        title: 'Distance Education | Ravi Group of Education',
+        description: 'Explore Open and Distance Learning programmes and verified partner university admission information.'
+      },
+      '/courses': {
+        page: 'courses',
+        title: 'Courses & Programmes | Ravi Group of Education',
+        description: 'Browse Regular, Online, and Distance Education courses, eligibility information, and indicative fees.'
+      },
+      '/approvals': {
+        page: 'approvals',
+        title: 'Approvals & Recognitions | Ravi Group of Education',
+        description: 'Review institutional credentials and partner university regulatory approvals and entitlements.'
+      },
+      '/placement': {
+        page: 'placement',
+        title: 'Placement & Career Support | Ravi Group of Education',
+        description: 'Discover career readiness guidance, employability training, mock interviews, and counselling support.'
+      },
+      '/testimonials': {
+        page: 'testimonials',
+        title: 'Student Testimonials | Ravi Group of Education',
+        description: 'Read student experiences across Regular, Online, and Distance Education pathways.'
+      },
+      '/faq': {
+        page: 'faq',
+        title: 'Frequently Asked Questions | Ravi Group of Education',
+        description: 'Find answers to common questions about admissions, courses, eligibility, and student support.'
+      },
+      '/contact': {
+        page: 'contact',
+        title: 'Contact Us | Ravi Group of Education',
+        description: 'Contact Ravi Group of Education for admission guidance, programme information, and student support.'
+      },
+      '/admission-inquiry': {
+        page: 'admission-inquiry',
+        title: 'Admission Inquiry | Ravi Group of Education',
+        description: 'Submit an admission inquiry for Regular, Online, or Distance Education programmes.'
+      },
+      '/admin': {
+        page: 'admin',
+        title: 'Admin Dashboard | Ravi Group of Education',
+        description: 'Manage admissions, institutions, courses, approvals, banners, testimonials, WhatsApp logs, and site settings.'
+      }
+    };
+
+    function currentRoutePath() {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      return ROUTES[path] ? path : '/';
+    }
+
+    function navigateTo(path, replace = false) {
+      const destination = new URL(path, window.location.origin);
+      if (replace) {
+        history.replaceState({}, '', destination.pathname + destination.search);
+      } else {
+        history.pushState({}, '', destination.pathname + destination.search);
+      }
+      renderRoute();
+    }
+
+    function renderRoute() {
+      const path = currentRoutePath();
+      const route = ROUTES[path];
+      if (window.location.pathname.replace(/\/+$/, '') !== path) {
+        history.replaceState({}, '', path + window.location.search);
+      }
+
+      const isAdmin = route.page === 'admin';
+      const isInquiry = route.page === 'admission-inquiry';
+      document.getElementById('public-view').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
+      document.querySelectorAll('[data-route-page]').forEach(section => {
+        section.classList.toggle('hidden', section.dataset.routePage !== route.page);
+      });
+
+      const inquiry = document.getElementById('inquiry-modal');
+      inquiry.classList.toggle('inquiry-page-mode', isInquiry);
+      inquiry.classList.toggle('hidden', !isInquiry);
+      if (isInquiry) {
+        const form = document.getElementById('inquiry-form');
+        const success = document.getElementById('inq-success-box');
+        if (success) success.remove();
+        form.reset();
+        form.classList.remove('hidden');
+        const params = new URLSearchParams(window.location.search);
+        const requestedMode = params.get('mode');
+        const mode = ['Regular', 'Online', 'Distance'].includes(requestedMode) ? requestedMode : 'Regular';
+        document.getElementById('inq-mode').value = mode;
+        populateInquiryInstitutions(params.get('institution') || '');
+        document.getElementById('inq-course').value = params.get('course') || '';
+      }
+
+      document.title = isAdmin
+        ? ROUTES['/admin'].title
+        : (path === '/' ? (appState.settings.metaTitle || route.title) : route.title);
+      document.querySelector('meta[name="description"]').setAttribute('content', route.description);
+      document.getElementById('mobile-menu').classList.add('hidden');
+      if (isAdmin) switchAdminTab(currentAdminTab);
+      window.scrollTo(0, 0);
+    }
+
+    function initializeRouting() {
+      document.querySelector('#public-view footer').before(document.getElementById('inquiry-modal'));
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href]');
+        if (!link || link.target || event.defaultPrevented) return;
+        const destination = new URL(link.href, window.location.href);
+        if (destination.origin !== window.location.origin || !ROUTES[destination.pathname.replace(/\/+$/, '') || '/']) return;
+        event.preventDefault();
+        navigateTo(destination.pathname + destination.search);
+      });
+      window.addEventListener('popstate', renderRoute);
+      renderRoute();
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.warn('Could not load state:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save state:', e);
+      }
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error' ? 'bg-red-600 text-white' : type === 'info' ? 'bg-navy text-white' : 'bg-emerald-600 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto flex items-center gap-2 transition transform`;
+      el.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      lucide.createIcons();
+      setTimeout(() => { el.remove(); }, 3500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
+    // -----------------------------------------------------------------------
+    // PUBLIC WEBSITE RENDERING
+    // -----------------------------------------------------------------------
+    function renderPublicSite() {
+      // Settings
+      document.title = appState.settings.metaTitle || 'Ravi Group of Education';
+      document.getElementById('topbar-phone').textContent = appState.settings.phone;
+      document.getElementById('topbar-email').textContent = appState.settings.email;
+      document.getElementById('contact-phone').textContent = appState.settings.phone;
+      document.getElementById('contact-email').textContent = appState.settings.email;
+      document.getElementById('contact-address').textContent = appState.settings.address;
+      document.getElementById('contact-hours').textContent = appState.settings.hours;
+
+      renderHeroSlider();
+      renderRegularColleges();
+      renderOnlineUniversities();
+      renderDistanceUniversities();
+      renderCourses();
+      renderApprovals();
+      renderTestimonials();
+      renderFaqs();
+      lucide.createIcons();
+    }
+
+    function renderHeroSlider() {
+      const container = document.getElementById('hero-slider');
+      const dots = document.getElementById('hero-dots');
+      const slides = appState.banners.length ? appState.banners : DEFAULT_STATE.banners;
+      if (currentSlide >= slides.length) currentSlide = 0;
+
+      container.innerHTML = slides.map((s, idx) => `
+        <div class="hero-slide absolute inset-0 ${idx === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+          <img src="${escapeHtml(s.bg)}" alt="${escapeHtml(s.title)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/1600x600/0B2545/FFFFFF?text=Ravi+Group+of+Education'" />
+          <div class="absolute inset-0 bg-gradient-to-r from-navy-dark/95 via-navy/80 to-navy/35"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+            <div class="max-w-2xl text-white space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crimson/90 text-white text-xs font-bold uppercase tracking-wider shadow">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> ${escapeHtml(s.badge)}
+              </div>
+              <h1 class="font-heading font-extrabold text-3xl sm:text-5xl leading-tight">${escapeHtml(s.title)}</h1>
+              <p class="text-slate-200 text-sm sm:text-lg leading-relaxed">${escapeHtml(s.subtitle)}</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a href="/courses" data-route-link class="px-6 py-3 rounded-lg bg-white text-navy hover:bg-slate-100 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                  Explore Programs <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+                <button onclick="openInquiryModal()" class="px-6 py-3 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-bold text-sm shadow-lg transition flex items-center gap-2">
+                  Admission Inquiry <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = slides.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" class="w-2.5 h-2.5 rounded-full transition ${idx === currentSlide ? 'bg-crimson w-7' : 'bg-white/50 hover:bg-white'}"></button>
+      `).join('');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % appState.banners.length;
+      renderHeroSlider();
+      lucide.createIcons();
+    }
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + appState.banners.length) % appState.banners.length;
+      renderHeroSlider();
+      lucide.createIcons();
+    }
+    function goToSlide(idx) {
+      currentSlide = idx;
+      renderHeroSlider();
+      lucide.createIcons();
+    }
+
+    function renderRegularColleges() {
+      const grid = document.getElementById('regular-colleges-grid');
+      const items = appState.regularColleges.filter(c => c.published !== false);
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">No published college profiles. Add them from the Admin Portal.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(c => `
+        <div class="bg-slatebg rounded-2xl border border-slate-200 overflow-hidden shadow-card hover:shadow-cardHover transition flex flex-col">
+          <div class="h-3 bg-navy"></div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-navy font-heading font-extrabold text-sm shrink-0">RGC</div>
+              <span class="px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-semibold">Regular Mode</span>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-navy leading-snug mb-1">${escapeHtml(c.name)}</h3>
+            <p class="text-xs font-medium text-crimson mb-3">${escapeHtml(c.tagline || 'Ravi Group of Colleges')}</p>
+            <p class="text-sm text-slate-600 line-clamp-3 mb-4 flex-1">${escapeHtml(c.intro)}</p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${(c.courses || []).slice(0, 4).map(cr => `<span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-medium text-slate-700">${escapeHtml(cr)}</span>`).join('')}
+            </div>
+            <div class="flex gap-2 mt-auto">
+              <button onclick="openCollegeModal('${c.id}')" class="flex-1 py-2.5 rounded-lg bg-navy hover:bg-navy-soft text-white text-xs font-bold transition">View College Profile</button>
+              <button onclick="openInquiryModal('Regular', '${escapeHtml(c.name)}')" class="px-3.5 py-2.5 rounded-lg border border-crimson text-crimson hover:bg-crimson hover:text-white text-xs font-bold transition">Inquire</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderOnlineUniversities() {
+      const grid = document.getElementById('online-universities-grid');
+      const items = appState.onlineUniversities.filter(u => u.published !== false);
+      grid.innerHTML = items.map(u => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-cardHover transition p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center"><i data-lucide="laptop" class="w-6 h-6"></i></div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-semibold">${escapeHtml(u.approvals)}</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-navy mb-2">${escapeHtml(u.name)}</h3>
+          <p class="text-sm text-slate-600 mb-4 flex-1">${escapeHtml(u.intro)}</p>
+          <div class="text-xs text-slate-700 space-y-1.5 mb-5 bg-slatebg p-3.5 rounded-xl border border-slate-100">
+            <div><span class="font-semibold text-navy">Programmes:</span> ${escapeHtml((u.programmes || []).join(', '))}</div>
+            <div><span class="font-semibold text-navy">Indicative Fee:</span> ${escapeHtml(u.fees)}</div>
+          </div>
+          <button onclick="openInquiryModal('Online', '${escapeHtml(u.name)}')" class="w-full py-2.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white text-xs font-bold transition">
+            Apply Now — Online Mode
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderDistanceUniversities() {
+      const grid = document.getElementById('distance-universities-grid');
+      const items = appState.distanceUniversities.filter(u => u.published !== false);
+      grid.innerHTML = items.map(u => `
+        <div class="bg-slatebg rounded-2xl border border-slate-200 shadow-card hover:shadow-cardHover transition p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+            <span class="px-2.5 py-1 rounded-full bg-navy/10 text-navy text-[11px] font-semibold">${escapeHtml(u.approvals)}</span>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-navy mb-2">${escapeHtml(u.name)}</h3>
+          <p class="text-sm text-slate-600 mb-4 flex-1">${escapeHtml(u.intro)}</p>
+          <div class="text-xs text-slate-700 space-y-1.5 mb-5 bg-white p-3.5 rounded-xl border border-slate-200">
+            <div><span class="font-semibold text-navy">ODL Programmes:</span> ${escapeHtml((u.programmes || []).join(', '))}</div>
+            <div><span class="font-semibold text-navy">Fee Structure:</span> ${escapeHtml(u.fees)}</div>
+            <div><span class="font-semibold text-navy">Admission Process:</span> ${escapeHtml(u.process)}</div>
+          </div>
+          <button onclick="openInquiryModal('Distance', '${escapeHtml(u.name)}')" class="w-full py-2.5 rounded-lg bg-navy hover:bg-navy-soft text-white text-xs font-bold transition">
+            Apply Now — Distance Mode
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function filterCourses(tab) {
+      activeCourseFilter = tab;
+      document.querySelectorAll('.course-tab').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'course-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white transition';
+        } else {
+          btn.className = 'course-tab px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+        }
+      });
+      renderCourses();
+      lucide.createIcons();
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      const items = activeCourseFilter === 'All' ? appState.courses : appState.courses.filter(c => c.mode === activeCourseFilter);
+      grid.innerHTML = items.map(c => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card hover:shadow-cardHover transition flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${c.mode === 'Online' ? 'bg-crimson/10 text-crimson' : c.mode === 'Distance' ? 'bg-navy-soft/10 text-navy-soft' : 'bg-navy/10 text-navy'}">${escapeHtml(c.mode)}</span>
+            <span class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${escapeHtml(c.duration)}</span>
+          </div>
+          <h3 class="font-heading font-bold text-base text-navy mb-2 flex-1">${escapeHtml(c.name)}</h3>
+          <div class="text-xs text-slate-600 mb-4 space-y-1">
+            <div><strong class="text-navy">Eligibility:</strong> ${escapeHtml(c.eligibility)}</div>
+            <div><strong class="text-navy">Fee:</strong> ${escapeHtml(c.fee)}</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openCourseModal('${c.id}')" class="flex-1 py-2 rounded-lg border border-navy text-navy hover:bg-navy hover:text-white text-xs font-bold transition">View Details</button>
+            <button onclick="openInquiryModal('${c.mode}', '', '${escapeHtml(c.name)}')" class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimson-dark text-white text-xs font-bold transition">Apply</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderApprovals() {
+      const grid = document.getElementById('approvals-grid');
+      grid.innerHTML = appState.approvals.map(a => `
+        <div class="p-6 rounded-2xl bg-slatebg border border-slate-200 flex flex-col">
+          <span class="self-start px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-3 ${a.category.includes('Partner') ? 'bg-crimson/10 text-crimson' : 'bg-navy text-white'}">
+            ${escapeHtml(a.category)}
+          </span>
+          <h3 class="font-heading font-bold text-lg text-navy mb-2">${escapeHtml(a.title)}</h3>
+          <p class="text-sm text-slate-600 flex-1 mb-4">${escapeHtml(a.desc)}</p>
+          <button onclick="showToast('Sample verification PDF download placeholder triggered.', 'info')" class="inline-flex items-center gap-2 text-xs font-bold text-navy hover:text-crimson transition">
+            <i data-lucide="download" class="w-4 h-4"></i> Download Document
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderTestimonials() {
+      const grid = document.getElementById('testimonials-grid');
+      grid.innerHTML = appState.testimonials.map(t => `
+        <div class="p-6 rounded-2xl bg-slatebg border border-slate-200 shadow-card flex flex-col">
+          <div class="flex text-amber-400 mb-3 gap-0.5">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+          </div>
+          <p class="text-sm text-slate-700 italic leading-relaxed flex-1 mb-5">"${escapeHtml(t.quote)}"</p>
+          <div class="flex items-center gap-3 pt-3 border-t border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-navy text-white font-heading font-bold flex items-center justify-center text-sm">${escapeHtml(t.name.charAt(0))}</div>
+            <div>
+              <div class="font-heading font-bold text-sm text-navy">${escapeHtml(t.name)}</div>
+              <div class="text-xs text-crimson font-medium">${escapeHtml(t.mode)}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = appState.faqs.map((f, i) => `
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <button onclick="toggleFaq(${i})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-heading font-semibold text-sm sm:text-base text-navy hover:bg-slate-50 transition">
+            <span>${escapeHtml(f.q)}</span>
+            <i data-lucide="chevron-down" id="faq-icon-${i}" class="w-5 h-5 text-crimson shrink-0 transition-transform"></i>
+          </button>
+          <div id="faq-body-${i}" class="hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            ${escapeHtml(f.a)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // MODALS & INQUIRY AUTOMATION
+    // -----------------------------------------------------------------------
+    function closeModal(id) {
+      if (id === 'inquiry-modal' && document.getElementById(id).classList.contains('inquiry-page-mode')) {
+        navigateTo('/');
+        return;
+      }
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openCollegeModal(id) {
+      const c = appState.regularColleges.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('detail-modal-title').textContent = c.name;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-4 text-sm">
+          <div class="p-4 rounded-xl bg-slatebg border border-slate-200">
+            <div class="text-xs font-bold uppercase text-crimson mb-1">About Institution</div>
+            <p class="text-slate-700">${escapeHtml(c.intro)}</p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200">
+              <div class="text-xs font-bold uppercase text-navy mb-2">Courses Offered</div>
+              <div class="flex flex-wrap gap-1.5">${(c.courses || []).map(cr => `<span class="px-2 py-0.5 rounded bg-navy/5 text-navy text-xs font-medium">${escapeHtml(cr)}</span>`).join('')}</div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200">
+              <div class="text-xs font-bold uppercase text-navy mb-2">Facilities</div>
+              <ul class="list-disc list-inside text-xs text-slate-600 space-y-1">${(c.facilities || []).map(fa => `<li>${escapeHtml(fa)}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1.5">
+            <div><strong class="text-navy">Eligibility:</strong> ${escapeHtml(c.eligibility)}</div>
+            <div><strong class="text-navy">Fee Information:</strong> ${escapeHtml(c.fees)}</div>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <button onclick="closeModal('detail-modal'); openInquiryModal('Regular', '${escapeHtml(c.name)}')" class="px-6 py-2.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-bold text-sm">Admission Inquiry</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function openCourseModal(id) {
+      const c = appState.courses.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('detail-modal-title').textContent = c.name;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-4 text-sm">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-navy text-white text-xs font-bold">${escapeHtml(c.mode)} Mode</span>
+            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">Duration: ${escapeHtml(c.duration)}</span>
+          </div>
+          <div class="p-4 rounded-xl bg-slatebg border border-slate-200 space-y-2">
+            <div><strong class="text-navy">Eligibility Criteria:</strong> ${escapeHtml(c.eligibility)}</div>
+            <div><strong class="text-navy">Fee Structure:</strong> ${escapeHtml(c.fee)}</div>
+          </div>
+          <div class="pt-2 flex justify-end">
+            <button onclick="closeModal('detail-modal'); openInquiryModal('${c.mode}', '', '${escapeHtml(c.name)}')" class="px-6 py-2.5 rounded-lg bg-crimson hover:bg-crimson-dark text-white font-bold text-sm">Apply for this Course</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function openLegalModal(type) {
+      document.getElementById('detail-modal-title').textContent = type === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions';
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="text-sm text-slate-600 space-y-3 leading-relaxed">
+          <p>${type === 'privacy'
+            ? 'Ravi Group of Education respects student privacy. Personal information collected via the admission inquiry form is used exclusively for academic counselling, admission processing, and consent-based WhatsApp/email notifications.'
+            : 'All partner university details, eligibility requirements, and fee structures displayed on this portal are subject to verification and regulatory guidelines. Admissions are confirmed strictly by the respective institution.'}</p>
+          <p class="text-xs text-slate-400">Updated: December 2026 &bull; Ravi Group of Education</p>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function openInquiryModal(mode = 'Regular', preselectInst = '', preselectCourse = '') {
+      const params = new URLSearchParams();
+      if (['Regular', 'Online', 'Distance'].includes(mode)) params.set('mode', mode);
+      if (preselectInst) params.set('institution', preselectInst);
+      if (preselectCourse) params.set('course', preselectCourse);
+      const query = params.toString();
+      navigateTo('/admission-inquiry' + (query ? `?${query}` : ''));
+    }
+
+    function populateInquiryInstitutions(preselect = '') {
+      const mode = document.getElementById('inq-mode').value;
+      const select = document.getElementById('inq-institution');
+      let list = [];
+      if (mode === 'Regular') list = appState.regularColleges;
+      if (mode === 'Online') list = appState.onlineUniversities;
+      if (mode === 'Distance') list = appState.distanceUniversities;
+      select.innerHTML = list.map(i => `<option value="${escapeHtml(i.name)}">${escapeHtml(i.name)}</option>`).join('');
+      if (preselect) select.value = preselect;
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const mobile = document.getElementById('inq-mobile').value.trim();
+      const email = document.getElementById('inq-email').value.trim();
+      const city = document.getElementById('inq-city').value.trim();
+      const mode = document.getElementById('inq-mode').value;
+      const institution = document.getElementById('inq-institution').value;
+      const course = document.getElementById('inq-course').value.trim();
+      const message = document.getElementById('inq-message').value.trim();
+
+      // Duplicate lead protection
+      const duplicate = appState.leads.find(l => l.mobile === mobile && l.course.toLowerCase() === course.toLowerCase());
+      if (duplicate) {
+        showToast(`Duplicate lead detected (${duplicate.id}) for this mobile & course.`, 'error');
+        return;
+      }
+
+      const leadId = `RGE-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const now = new Date();
+      const ts = now.toISOString().slice(0, 16).replace('T', ' ');
+      const newLead = {
+        id: leadId,
+        name, mobile, email, mode, institution, course, city, message,
+        date: ts,
+        source: 'Website Inquiry Modal',
+        status: 'New',
+        counsellor: 'Unassigned',
+        notes: ''
+      };
+      appState.leads.unshift(newLead);
+
+      // Simulated Official WhatsApp Business Cloud API logs
+      appState.whatsappLogs.unshift(
+        {
+          id: `WA-${Math.floor(1000 + Math.random() * 9000)}`,
+          leadId,
+          recipient: `Student (${mobile})`,
+          template: appState.settings.whatsappTemplateStudent,
+          status: 'Delivered',
+          timestamp: `${ts}:04`
+        },
+        {
+          id: `WA-${Math.floor(1000 + Math.random() * 9000)}`,
+          leadId,
+          recipient: `Admin (${appState.settings.whatsappNumber})`,
+          template: appState.settings.whatsappTemplateAdmin,
+          status: 'Delivered',
+          timestamp: `${ts}:02`
+        }
+      );
+
+      saveState();
+      showToast(`Inquiry submitted! Lead ID: ${leadId}`);
+
+      document.getElementById('inquiry-form').classList.add('hidden');
+      const box = document.createElement('div');
+      box.id = 'inq-success-box';
+      box.className = 'text-center py-6 space-y-4';
+      box.innerHTML = `
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+        <h4 class="font-heading font-bold text-2xl text-navy">Inquiry Submitted Successfully!</h4>
+        <p class="text-sm text-slate-600 max-w-md mx-auto">Your admission inquiry has been saved to the database and logged in the Admin Dashboard.</p>
+        <div class="inline-block px-5 py-2.5 rounded-xl bg-navy text-white font-heading font-bold text-lg tracking-wide">
+          Lead ID: ${leadId}
+        </div>
+        <div class="max-w-md mx-auto text-left bg-slatebg border border-slate-200 rounded-xl p-4 text-xs space-y-2">
+          <div class="font-bold text-navy flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i> WhatsApp Cloud API Notification Status</div>
+          <div class="flex justify-between"><span>Admin Alert (${escapeHtml(appState.settings.whatsappTemplateAdmin)})</span><span class="font-bold text-emerald-600">Delivered</span></div>
+          <div class="flex justify-between"><span>Student Confirmation (${escapeHtml(appState.settings.whatsappTemplateStudent)})</span><span class="font-bold text-emerald-600">Delivered</span></div>
+        </div>
+        <div class="pt-3 flex justify-center gap-3">
+          <button onclick="closeModal('inquiry-modal')" class="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-navy">Close</button>
+          <button onclick="closeModal('inquiry-modal'); openAdminView(); switchAdminTab('leads');" class="px-5 py-2.5 rounded-lg bg-navy text-white text-sm font-semibold">View in Admin Portal</button>
+        </div>
+      `;
+      document.getElementById('inquiry-form-container').appendChild(box);
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // ADMIN DASHBOARD / CMS
+    // -----------------------------------------------------------------------
+    function openAdminView() {
+      navigateTo('/admin');
+    }
+
+    function closeAdminView() {
+      navigateTo('/');
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+        if (btn.dataset.admintab === tab) {
+          btn.className = 'admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg bg-crimson text-white font-medium text-left';
+        } else {
+          btn.className = 'admin-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/10 font-medium text-left';
+        }
+      });
+
+      const titles = {
+        dashboard: 'Dashboard Overview',
+        leads: 'Admission Inquiries & Lead Management',
+        regular: 'Manage Regular Colleges (Ravi Group of Colleges)',
+        online: 'Manage Online Partner Universities',
+        distance: 'Manage Distance Education Partners',
+        courses: 'Courses & Programmes CMS',
+        approvals: 'Approvals & Recognitions CMS',
+        banners: 'Hero Banner Management',
+        testimonials: 'Student Testimonials CMS',
+        whatsapp: 'WhatsApp Business Cloud API & Delivery Logs',
+        settings: 'Website SEO & Contact Settings'
+      };
+      document.getElementById('admin-page-title').textContent = titles[tab] || 'Admin CMS';
+
+      const content = document.getElementById('admin-content');
+      if (tab === 'dashboard') renderAdminDashboard(content);
+      if (tab === 'leads') renderAdminLeads(content);
+      if (tab === 'regular') renderAdminInstitutions(content, 'regularColleges', 'Regular College');
+      if (tab === 'online') renderAdminInstitutions(content, 'onlineUniversities', 'Online University');
+      if (tab === 'distance') renderAdminInstitutions(content, 'distanceUniversities', 'Distance University');
+      if (tab === 'courses') renderAdminCourses(content);
+      if (tab === 'approvals') renderAdminApprovals(content);
+      if (tab === 'banners') renderAdminBanners(content);
+      if (tab === 'testimonials') renderAdminTestimonials(content);
+      if (tab === 'whatsapp') renderAdminWhatsapp(content);
+      if (tab === 'settings') renderAdminSettings(content);
+      lucide.createIcons();
+    }
+
+    function renderAdminDashboard(el) {
+      const total = appState.leads.length;
+      const newLeads = appState.leads.filter(l => l.status === 'New').length;
+      const delivered = appState.whatsappLogs.filter(w => w.status === 'Delivered').length;
+      const rate = appState.whatsappLogs.length ? Math.round((delivered / appState.whatsappLogs.length) * 100) : 100;
+      const regCount = appState.leads.filter(l => l.mode === 'Regular').length;
+      const onlCount = appState.leads.filter(l => l.mode === 'Online').length;
+      const distCount = appState.leads.filter(l => l.mode === 'Distance').length;
+
+      el.innerHTML = `
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Total Leads</div>
+            <div class="font-heading font-extrabold text-3xl text-navy mt-1">${total}</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase">New Inquiries</div>
+            <div class="font-heading font-extrabold text-3xl text-crimson mt-1">${newLeads}</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Mode Split (R / O / D)</div>
+            <div class="font-heading font-extrabold text-2xl text-navy mt-1">${regCount} / ${onlCount} / ${distCount}</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase">WhatsApp Delivery Rate</div>
+            <div class="font-heading font-extrabold text-3xl text-emerald-600 mt-1">${rate}%</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-heading font-bold text-navy mb-4">Recent Admission Inquiries</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                <tr><th class="px-4 py-2.5">Lead ID</th><th class="px-4 py-2.5">Student</th><th class="px-4 py-2.5">Mode</th><th class="px-4 py-2.5">Course</th><th class="px-4 py-2.5">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${appState.leads.slice(0, 5).map(l => `
+                  <tr>
+                    <td class="px-4 py-3 font-mono text-xs font-semibold text-navy">${escapeHtml(l.id)}</td>
+                    <td class="px-4 py-3 font-medium">${escapeHtml(l.name)}</td>
+                    <td class="px-4 py-3">${escapeHtml(l.mode)}</td>
+                    <td class="px-4 py-3">${escapeHtml(l.course)}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-navy/10 text-navy">${escapeHtml(l.status)}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminLeads(el) {
+      el.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <input id="lead-search" onkeyup="filterAdminLeads()" placeholder="Search name, mobile, Lead ID..." class="px-3 py-2 rounded-lg border border-slate-300 text-sm w-60" />
+              <select id="lead-filter-mode" onchange="filterAdminLeads()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="All">All Modes</option>
+                <option value="Regular">Regular</option>
+                <option value="Online">Online</option>
+                <option value="Distance">Distance</option>
+              </select>
+              <select id="lead-filter-status" onchange="filterAdminLeads()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="All">All Statuses</option>
+                <option>New</option><option>Contacted</option><option>Follow-up</option><option>Converted</option><option>Lost</option>
+              </select>
+            </div>
+            <button onclick="exportLeadsCsv()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left" id="leads-table">
+              <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+                <tr>
+                  <th class="px-3 py-2.5">Lead ID</th>
+                  <th class="px-3 py-2.5">Student Info</th>
+                  <th class="px-3 py-2.5">Mode &amp; Course</th>
+                  <th class="px-3 py-2.5">City &amp; Date</th>
+                  <th class="px-3 py-2.5">Status</th>
+                  <th class="px-3 py-2.5">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100" id="leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      filterAdminLeads();
+    }
+
+    function filterAdminLeads() {
+      const q = (document.getElementById('lead-search')?.value || '').toLowerCase();
+      const mode = document.getElementById('lead-filter-mode')?.value || 'All';
+      const status = document.getElementById('lead-filter-status')?.value || 'All';
+      const tbody = document.getElementById('leads-tbody');
+      if (!tbody) return;
+
+      const filtered = appState.leads.filter(l => {
+        const matchQ = `${l.id} ${l.name} ${l.mobile} ${l.email} ${l.course}`.toLowerCase().includes(q);
+        const matchM = mode === 'All' || l.mode === mode;
+        const matchS = status === 'All' || l.status === status;
+        return matchQ && matchM && matchS;
+      });
+
+      tbody.innerHTML = filtered.map(l => `
+        <tr>
+          <td class="px-3 py-3 font-mono text-xs font-bold text-navy">${escapeHtml(l.id)}</td>
+          <td class="px-3 py-3">
+            <div class="font-semibold text-navy">${escapeHtml(l.name)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(l.mobile)} &bull; ${escapeHtml(l.email)}</div>
+          </td>
+          <td class="px-3 py-3">
+            <div class="font-medium">${escapeHtml(l.course)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(l.mode)} &bull; ${escapeHtml(l.institution)}</div>
+          </td>
+          <td class="px-3 py-3 text-xs text-slate-600">${escapeHtml(l.city)}<br/>${escapeHtml(l.date)}</td>
+          <td class="px-3 py-3">
+            <select onchange="updateLeadStatus('${l.id}', this.value)" class="px-2 py-1 rounded border border-slate-300 text-xs bg-white font-semibold">
+              ${['New','Contacted','Follow-up','Converted','Lost'].map(s => `<option ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td class="px-3 py-3">
+            <button onclick="openLeadNotesModal('${l.id}')" class="px-2.5 py-1 rounded bg-navy/10 hover:bg-navy hover:text-white text-navy text-xs font-semibold transition">Notes</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateLeadStatus(id, status) {
+      const lead = appState.leads.find(l => l.id === id);
+      if (lead) {
+        lead.status = status;
+        saveState();
+        showToast(`Lead ${id} status updated to ${status}.`);
+      }
+    }
+
+    function openLeadNotesModal(id) {
+      const l = appState.leads.find(x => x.id === id);
+      if (!l) return;
+      document.getElementById('detail-modal-title').textContent = `Lead Notes — ${l.id}`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-4 text-sm">
+          <div><strong>Student:</strong> ${escapeHtml(l.name)} (${escapeHtml(l.mobile)})</div>
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Assigned Counsellor</label>
+            <input id="note-counsellor" value="${escapeHtml(l.counsellor)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy mb-1">Follow-up Notes</label>
+            <textarea id="note-text" rows="4" class="w-full px-3 py-2 rounded-lg border border-slate-300">${escapeHtml(l.notes)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded-lg border text-xs font-semibold">Cancel</button>
+            <button onclick="saveLeadNotes('${l.id}')" class="px-4 py-2 rounded-lg bg-crimson text-white text-xs font-bold">Save Notes</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function saveLeadNotes(id) {
+      const l = appState.leads.find(x => x.id === id);
+      if (!l) return;
+      l.counsellor = document.getElementById('note-counsellor').value.trim();
+      l.notes = document.getElementById('note-text').value.trim();
+      saveState();
+      closeModal('detail-modal');
+      showToast('Follow-up notes saved.');
+    }
+
+    function exportLeadsCsv() {
+      const headers = ['Lead ID', 'Name', 'Mobile', 'Email', 'Mode', 'Institution', 'Course', 'City', 'Date', 'Status', 'Counsellor'];
+      const rows = appState.leads.map(l => [l.id, l.name, l.mobile, l.email, l.mode, l.institution, l.course, l.city, l.date, l.status, l.counsellor].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rge_leads_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported successfully.');
+    }
+
+    function renderAdminInstitutions(el, stateKey, label) {
+      const list = appState[stateKey];
+      el.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex justify-between items-center">
+            <p class="text-sm text-slate-600">Changes reflect immediately on the public website.</p>
+            <button onclick="addInstitution('${stateKey}', '${label}')" class="px-4 py-2 rounded-lg bg-crimson text-white text-xs font-bold">+ Add ${label}</button>
+          </div>
+          <div class="grid gap-4">
+            ${list.map(item => `
+              <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h4 class="font-heading font-bold text-navy">${escapeHtml(item.name)}</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.published !== false ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${item.published !== false ? 'Published' : 'Draft'}</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.intro)}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button onclick="togglePublish('${stateKey}', '${item.id}')" class="px-3 py-1.5 rounded border text-xs font-semibold hover:bg-slate-50">${item.published !== false ? 'Unpublish' : 'Publish'}</button>
+                  <button onclick="editInstitutionName('${stateKey}', '${item.id}')" class="px-3 py-1.5 rounded bg-navy text-white text-xs font-semibold">Edit Name</button>
+                  <button onclick="deleteItem('${stateKey}', '${item.id}')" class="px-3 py-1.5 rounded bg-red-50 text-red-600 text-xs font-semibold">Delete</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addInstitution(key, label) {
+      const id = 'id_' + Date.now();
+      appState[key].push({
+        id,
+        name: `New ${label} Slot`,
+        tagline: label,
+        approvals: 'Verified Approvals Pending',
+        intro: 'Edit this description with verified institutional information.',
+        courses: ['Course 1'],
+        programmes: ['Programme 1'],
+        eligibility: 'As per university norms',
+        fees: 'To be updated',
+        process: 'Inquiry → Verification → Enrollment',
+        published: true
+      });
+      saveState();
+      switchAdminTab(currentAdminTab);
+      showToast(`${label} added.`);
+    }
+
+    function editInstitutionName(key, id) {
+      const item = appState[key].find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('detail-modal-title').textContent = 'Edit Institution';
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-3 text-sm">
+          <div><label class="block text-xs font-semibold text-navy mb-1">Institution Name</label><input id="ed-name" value="${escapeHtml(item.name)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          <div><label class="block text-xs font-semibold text-navy mb-1">Introduction</label><textarea id="ed-intro" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300">${escapeHtml(item.intro)}</textarea></div>
+          <div><label class="block text-xs font-semibold text-navy mb-1">Fees</label><input id="ed-fees" value="${escapeHtml(item.fees || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal('detail-modal')" class="px-4 py-2 rounded border text-xs font-semibold">Cancel</button>
+            <button onclick="saveInstitutionEdit('${key}','${id}')" class="px-4 py-2 rounded bg-crimson text-white text-xs font-bold">Save Changes</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function saveInstitutionEdit(key, id) {
+      const item = appState[key].find(x => x.id === id);
+      if (!item) return;
+      item.name = document.getElementById('ed-name').value.trim();
+      item.intro = document.getElementById('ed-intro').value.trim();
+      item.fees = document.getElementById('ed-fees').value.trim();
+      saveState();
+      closeModal('detail-modal');
+      switchAdminTab(currentAdminTab);
+      showToast('Institution updated & synced to public site.');
+    }
+
+    function togglePublish(key, id) {
+      const item = appState[key].find(x => x.id === id);
+      if (item) {
+        item.published = item.published === false ? true : false;
+        saveState();
+        switchAdminTab(currentAdminTab);
+        showToast(item.published ? 'Record published.' : 'Record unpublished.');
+      }
+    }
+
+    function deleteItem(key, id) {
+      appState[key] = appState[key].filter(x => x.id !== id);
+      saveState();
+      switchAdminTab(currentAdminTab);
+      showToast('Record deleted.');
+    }
+
+    function renderAdminCourses(el) {
+      el.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-heading font-bold text-navy">All Courses (${appState.courses.length})</h3>
+            <button onclick="addCourse()" class="px-4 py-2 rounded-lg bg-crimson text-white text-xs font-bold">+ Add Course</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="px-3 py-2">Course</th><th class="px-3 py-2">Mode</th><th class="px-3 py-2">Duration</th><th class="px-3 py-2">Action</th></tr></thead>
+              <tbody class="divide-y divide-slate-100">
+                ${appState.courses.map(c => `
+                  <tr>
+                    <td class="px-3 py-2.5 font-medium">${escapeHtml(c.name)}</td>
+                    <td class="px-3 py-2.5">${escapeHtml(c.mode)}</td>
+                    <td class="px-3 py-2.5">${escapeHtml(c.duration)}</td>
+                    <td class="px-3 py-2.5"><button onclick="deleteItem('courses','${c.id}')" class="text-xs text-red-600 font-semibold hover:underline">Delete</button></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addCourse() {
+      appState.courses.push({ id: 'c_' + Date.now(), name: 'New Programme (Edit in CMS)', mode: 'Online', duration: '2 Years', fee: 'Admin Editable', eligibility: 'Graduation' });
+      saveState();
+      switchAdminTab('courses');
+      showToast('New course added.');
+    }
+
+    function renderAdminApprovals(el) {
+      el.innerHTML = `<div class="grid gap-3">${appState.approvals.map(a => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between items-center gap-4">
+          <div><div class="font-bold text-navy text-sm">${escapeHtml(a.title)}</div><div class="text-xs text-slate-500">${escapeHtml(a.category)}</div></div>
+          <button onclick="deleteItem('approvals','${a.id}')" class="text-xs text-red-600 font-semibold">Delete</button>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function renderAdminBanners(el) {
+      el.innerHTML = `<div class="grid gap-4">${appState.banners.map(b => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row gap-4 items-center justify-between">
+          <div class="flex items-center gap-4">
+            <img src="${escapeHtml(b.bg)}" class="w-24 h-14 object-cover rounded-lg bg-navy" onerror="this.src='https://placehold.co/160x90/0B2545/FFFFFF?text=Banner'" />
+            <div><div class="font-bold text-navy text-sm">${escapeHtml(b.title)}</div><div class="text-xs text-slate-500">${escapeHtml(b.badge)}</div></div>
+          </div>
+          <button onclick="deleteItem('banners','${b.id}')" class="text-xs text-red-600 font-semibold">Delete</button>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function renderAdminTestimonials(el) {
+      el.innerHTML = `<div class="grid gap-3">${appState.testimonials.map(t => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex justify-between items-center gap-4">
+          <div><div class="font-bold text-navy text-sm">${escapeHtml(t.name)} (${escapeHtml(t.mode)})</div><div class="text-xs text-slate-500">"${escapeHtml(t.quote)}"</div></div>
+          <button onclick="deleteItem('testimonials','${t.id}')" class="text-xs text-red-600 font-semibold">Delete</button>
+        </div>
+      `).join('')}</div>`;
+    }
+
+    function renderAdminWhatsapp(el) {
+      el.innerHTML = `
+        <div class="space-y-5">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm grid sm:grid-cols-3 gap-4 text-sm">
+            <div><div class="text-xs text-slate-500 uppercase font-semibold">Webhook Status</div><div class="font-bold text-emerald-600 mt-1 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Connected (Simulated)</div></div>
+            <div><div class="text-xs text-slate-500 uppercase font-semibold">Admin WhatsApp Business</div><div class="font-bold text-navy mt-1">${escapeHtml(appState.settings.whatsappNumber)}</div></div>
+            <div><div class="text-xs text-slate-500 uppercase font-semibold">Active Templates</div><div class="font-mono text-xs text-navy mt-1">${escapeHtml(appState.settings.whatsappTemplateAdmin)}</div></div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="font-heading font-bold text-navy mb-4">Delivery Logs</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left">
+                <thead class="bg-slate-50 text-xs uppercase text-slate-500"><tr><th class="px-3 py-2">Log ID</th><th class="px-3 py-2">Lead ID</th><th class="px-3 py-2">Recipient</th><th class="px-3 py-2">Template</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Action</th></tr></thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${appState.whatsappLogs.map(w => `
+                    <tr>
+                      <td class="px-3 py-2.5 font-mono text-xs">${escapeHtml(w.id)}</td>
+                      <td class="px-3 py-2.5 font-mono text-xs font-bold text-navy">${escapeHtml(w.leadId)}</td>
+                      <td class="px-3 py-2.5">${escapeHtml(w.recipient)}</td>
+                      <td class="px-3 py-2.5 font-mono text-xs">${escapeHtml(w.template)}</td>
+                      <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${w.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'}">${escapeHtml(w.status)}</span></td>
+                      <td class="px-3 py-2.5">${w.status === 'Failed' ? `<button onclick="retryWhatsapp('${w.id}')" class="px-2.5 py-1 rounded bg-navy text-white text-xs font-semibold">Retry</button>` : '<span class="text-slate-400 text-xs">—</span>'}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function retryWhatsapp(id) {
+      const log = appState.whatsappLogs.find(w => w.id === id);
+      if (log) {
+        log.status = 'Delivered';
+        saveState();
+        switchAdminTab('whatsapp');
+        showToast(`Retry successful for ${id}. Status: Delivered.`);
+      }
+    }
+
+    function renderAdminSettings(el) {
+      const s = appState.settings;
+      el.innerHTML = `
+        <form onsubmit="saveAdminSettings(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-2xl space-y-4 text-sm">
+          <div><label class="block text-xs font-semibold text-navy mb-1">Meta Title (SEO)</label><input id="set-meta" value="${escapeHtml(s.metaTitle)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-navy mb-1">Helpline Phone</label><input id="set-phone" value="${escapeHtml(s.phone)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="block text-xs font-semibold text-navy mb-1">Official Email</label><input id="set-email" value="${escapeHtml(s.email)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          </div>
+          <div><label class="block text-xs font-semibold text-navy mb-1">Address</label><input id="set-address" value="${escapeHtml(s.address)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          <div><label class="block text-xs font-semibold text-navy mb-1">Office Hours</label><input id="set-hours" value="${escapeHtml(s.hours)}" class="w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          <div class="pt-2 flex justify-end"><button type="submit" class="px-6 py-2.5 rounded-lg bg-crimson text-white font-bold text-sm">Save Settings</button></div>
+        </form>
+      `;
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      appState.settings.metaTitle = document.getElementById('set-meta').value.trim();
+      appState.settings.phone = document.getElementById('set-phone').value.trim();
+      appState.settings.email = document.getElementById('set-email').value.trim();
+      appState.settings.address = document.getElementById('set-address').value.trim();
+      appState.settings.hours = document.getElementById('set-hours').value.trim();
+      saveState();
+      showToast('SEO & Contact settings updated!');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPublicSite();
+      populateInquiryInstitutions();
+      slideInterval = setInterval(nextSlide, 6000);
+      initializeRouting();
+    });
+  </script>
+</body>
+</html>
